@@ -1,0 +1,119 @@
+body {
+    background-image: url('foto/1.JPEG');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation; /* Для лучшей отзывчивости на touch */
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 90vw;
+    padding: 20px;
+    justify-content: center;
+}
+
+.gallery-item {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: flicker 2s infinite alternate;
+}
+
+.gallery-item:hover, /* Для десктопа */
+.gallery-item.active { /* Для мобильного (JS добавит класс) */
+    transform: scale(1.2);
+    box-shadow: 0 8px 16px rgba(255, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item video {
+    cursor: pointer;
+}
+
+.video-item video:hover {
+    filter: brightness(1.1);
+}
+
+/* Оверлей с красивым текстом для фото */
+.overlay {
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #ffcccc, #ff9999);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease, bottom 0.3s ease;
+    overflow: hidden;
+    max-height: 0;
+}
+
+.gallery-item:hover .overlay,
+.gallery-item.active .overlay {
+    opacity: 1;
+    bottom: 0;
+    max-height: 100px;
+}
+
+/* Убираем текст из оверлея видео */
+.video-item .overlay {
+    display: none;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.95; }
+    100% { opacity: 1; }
+}
+
+@media (max-width: 768px) { /* Мобильные устройства */
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* 2 колонки на телефоне */
+        gap: 15px;
+        padding: 10px;
+        max-width: 95vw;
+    }
+    .gallery-item img,
+    .gallery-item video {
+        height: 150px; /* Меньше высота для мобильных */
+    }
+    .overlay {
+        font-size: 0.9rem; /* Читаемый шрифт на маленьком экране */
+        bottom: -30px;
+        padding: 8px;
+    }
+    .gallery-item:hover .overlay,
+    .gallery-item.active .overlay {
+        max-height: 80px;
+    }
+    /* Touch-эффекты: Увеличиваем на tap */
+    .gallery-item:active {
+        transform: scale(1.1); /* Лёгкое увеличение при нажатии */
+    }
+}
